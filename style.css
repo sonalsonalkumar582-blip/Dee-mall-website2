@@ -1,0 +1,394 @@
+/* General Styling */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f8f8f8; /* Light gray background */
+    color: #333; /* Dark gray text */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+    padding: 0 15px;
+}
+
+/* Header Styling */
+.main-header {
+    background-color: #222; /* Dark black header */
+    color: white;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #eee; /* Light gray for logo */
+}
+
+.main-nav a, #cart-button {
+    color: #ccc; /* Lighter gray for links */
+    text-decoration: none;
+    margin: 0 15px;
+    background: none;
+    border: none;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: color 0.3s, background-color 0.3s;
+    border-radius: 4px;
+}
+
+.main-nav a:hover {
+    color: white;
+    background-color: #333;
+}
+
+#cart-button {
+    background-color: #444; /* Darker gray for cart button */
+    color: white;
+    font-weight: bold;
+}
+
+#cart-button:hover {
+    background-color: #555;
+}
+
+
+/* Hero Section */
+.hero-section {
+    /* You'd replace 'hero-bg-bw.jpg' with a black and white image, or remove if you want a solid color */
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('hero-bg.jpg') no-repeat center center/cover;
+    filter: grayscale(100%); /* Ensures any image used will be B&W */
+    padding: 80px 50px;
+    text-align: center;
+    margin-bottom: 30px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    color: white; /* Text on hero section should be white */
+}
+
+.hero-section h1 {
+    font-size: 44px;
+    margin-bottom: 15px;
+    letter-spacing: 1.5px;
+}
+
+.hero-section p {
+    font-size: 1.2em;
+    margin-bottom: 30px;
+}
+
+.shop-now-btn {
+    display: inline-block;
+    background-color: #555; /* Medium gray button */
+    color: white;
+    padding: 12px 25px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-top: 20px;
+    transition: background-color 0.3s, transform 0.2s;
+}
+
+.shop-now-btn:hover {
+    background-color: #777; /* Lighter gray on hover */
+    transform: translateY(-2px);
+}
+
+/* Product Listing */
+.product-listing {
+    padding: 20px 0;
+}
+
+.product-listing h2 {
+    margin-bottom: 25px;
+    font-size: 32px;
+    color: #333;
+    text-align: center;
+}
+
+#product-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+}
+
+.product-card {
+    background-color: white;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    max-width: 100%;
+    height: 180px; /* Fixed height for uniformity */
+    object-fit: contain; /* Maintain aspect ratio */
+    border-radius: 4px;
+    margin-bottom: 15px;
+    filter: grayscale(100%); /* Ensures images are black and white */
+    transition: filter 0.3s;
+}
+
+.product-card:hover img {
+    filter: grayscale(0%); /* Color on hover (optional) */
+}
+
+
+.product-card h3 {
+    font-size: 20px;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.price {
+    font-size: 22px;
+    color: #555; /* Dark gray for price */
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.add-to-cart-btn {
+    background-color: #333; /* Dark gray button */
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.add-to-cart-btn:hover {
+    background-color: #555; /* Lighter gray on hover */
+}
+
+/* Cart Popup Styling */
+.cart-popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    padding: 25px;
+    border: 1px solid #ccc;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+    max-width: 450px;
+    width: 90%;
+    border-radius: 8px;
+}
+
+.cart-popup h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.cart-popup-hidden {
+    display: none;
+}
+
+#cart-items {
+    list-style: none;
+    padding: 0;
+    margin: 15px 0;
+    max-height: 250px;
+    overflow-y: auto;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+}
+
+#cart-items li {
+    padding: 10px 0;
+    border-bottom: 1px dotted #eee;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.05em;
+}
+#cart-items li:last-child {
+    border-bottom: none;
+}
+
+
+.cart-popup p {
+    font-size: 1.2em;
+    font-weight: bold;
+    text-align: right;
+    margin-top: 15px;
+    color: #333;
+}
+
+#close-cart {
+    background-color: #888;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 15px;
+    width: 48%; /* Adjust for side-by-side buttons */
+    float: left;
+}
+#close-cart:hover {
+    background-color: #666;
+}
+
+.checkout-btn {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-top: 15px;
+    cursor: pointer;
+    width: 48%;
+    float: right;
+}
+.checkout-btn:hover {
+    background-color: #555;
+}
+/* Clear float for buttons */
+.cart-popup::after {
+    content: "";
+    display: table;
+    clear: both;
+}
+
+
+/* Footer Styling */
+.main-footer {
+    background-color: #222;
+    color: #ccc;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .main-header {
+        flex-direction: column;
+        text-align: center;
+    }
+    .main-nav {
+        margin-top: 10px;
+    }
+    .main-nav a, #cart-button {
+        margin: 5px 10px;
+    }
+    .hero-section h1 {
+        font-size: 32px;
+    }
+    .product-listing h2 {
+        font-size: 24px;
+    }
+    #product-list {
+        grid-template-columns: 1fr; /* Single column on small screens */
+    }
+}/* --- Header Styling (Main-Header) --- */
+.main-header {
+    background-color: #222; /* Dark black header background */
+    color: white;
+    padding: 10px 0;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.logo {
+    font-size: 28px;
+    font-weight: bold;
+    color: #eee; /* Light gray logo */
+    padding: 0 15px; /* Add padding if you place it inside the header */
+}
+
+/* --- Search Bar Container --- */
+.search-bar-container {
+    background-color: #f8f8f8; /* Very light gray background */
+    padding: 15px 0;
+    border-bottom: 1px solid #ddd;
+    display: flex;
+    justify-content: center; /* Center the search components */
+    align-items: center;
+}
+
+#search-input {
+    width: 60%;
+    max-width: 500px;
+    padding: 10px 15px;
+    font-size: 16px;
+    border: 2px solid #ccc;
+    border-right: none; /* Merge with the button visually */
+    border-radius: 5px 0 0 5px; /* Round only the left corners */
+    transition: border-color 0.3s;
+}
+
+#search-input:focus {
+    border-color: #555; /* Darker border on focus */
+    outline: none;
+    box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+}
+
+#search-button {
+    padding: 10px 20px;
+    font-size: 16px;
+    background-color: #333; /* Dark gray search button */
+    color: white;
+    border: 2px solid #333;
+    border-left: none; /* Merge with the input visually */
+    cursor: pointer;
+    border-radius: 0 5px 5px 0; /* Round only the right corners */
+    font-weight: bold;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+#search-button:hover {
+    background-color: #555;
+    border-color: #555;
+}
+
+/* --- Mobile Responsiveness (Optional but recommended) --- */
+@media (max-width: 600px) {
+    .search-bar-container {
+        padding: 10px 5px;
+        /* Allow components to wrap if needed */
+        flex-wrap: wrap; 
+    }
+    
+    #search-input {
+        width: 80%;
+        max-width: 100%;
+        border-radius: 5px; /* Full border radius on mobile */
+        border-right: 2px solid #ccc;
+        margin-bottom: 5px;
+    }
+
+    #search-button {
+        width: 80%;
+        max-width: 100%;
+        border-radius: 5px; /* Full border radius on mobile */
+        border-left: 2px solid #333;
+    }
+}
